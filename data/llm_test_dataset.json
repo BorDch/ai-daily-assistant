@@ -1,0 +1,819 @@
+[
+  {
+    "answer_id": 1,
+    "user": {
+      "role": "ios_dev",
+      "username": "ios1",
+      "tg_id": "100001"
+    },
+    "raw_text": "Вчера: Интеграция авторизации AUTH-42; Настройка логирования;\nСегодня: Обработка ошибок BACK-21; Покрытие тестами BACK-22;\nБлокеры: Сервис профилей не отвечает (PROF-17)",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Интеграция авторизации AUTH-42",
+          "task_id": "AUTH-42",
+          "status": "completed"
+        },
+        {
+          "title": "Настройка логирования",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Обработка ошибок BACK-21",
+          "task_id": "BACK-21",
+          "status": "in_progress"
+        },
+        {
+          "title": "Покрытие тестами BACK-22",
+          "task_id": "BACK-22",
+          "status": "in_progress"
+        }
+      ],
+      "blockers": [
+        {
+          "description": "Сервис профилей не отвечает",
+          "related_task": "PROF-17",
+          "severity": "critical"
+        }
+      ]
+    },
+    "expected_status": "valid",
+    "expected_confidence": 0.95,
+    "created_at": "2025-12-06T10:30:01Z"
+  },
+  {
+    "answer_id": 2,
+    "user": {
+      "role": "devops",
+      "username": "devops1",
+      "tg_id": "100002"
+    },
+    "raw_text": "интеграция с внешним API завершена, сегодня начну обработку ошибок, блокеров нет",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Интеграция с внешним API",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Обработка ошибок",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.65,
+    "created_at": "2025-12-06T10:30:02Z"
+  },
+  {
+    "answer_id": 3,
+    "user": {
+      "role": "qa",
+      "username": "qa1",
+      "tg_id": "100003"
+    },
+    "raw_text": "Вчера сделал UI списка. Сегодня — деталка. Блокер: нет",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "UI списка",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Деталка",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.7,
+    "created_at": "2025-12-06T10:30:03Z"
+  },
+  {
+    "answer_id": 4,
+    "user": {
+      "role": "qa",
+      "username": "qa1",
+      "tg_id": "100003"
+    },
+    "raw_text": "Сделал интеграцию авторизации. Сегодня начну писать тесты. На стенде падает сервис профилей.",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Интеграция авторизации",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Писать тесты",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": [
+        {
+          "description": "На стенде падает сервис профилей",
+          "related_task": null,
+          "severity": "high"
+        }
+      ]
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.75,
+    "created_at": "2025-12-06T10:30:04Z"
+  },
+  {
+    "answer_id": 5,
+    "user": {
+      "role": "qa",
+      "username": "qa1",
+      "tg_id": "100003"
+    },
+    "raw_text": "Вчера: Покрыл модуль тестами; Сегодня: Ревью PR; Блокеры: падает стенд тестирования (TEST-9)",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Покрыл модуль тестами",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Ревью PR",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": [
+        {
+          "description": "Падает стенд тестирования",
+          "related_task": "TEST-9",
+          "severity": "high"
+        }
+      ]
+    },
+    "expected_status": "valid",
+    "expected_confidence": 0.92,
+    "created_at": "2025-12-06T10:30:05Z"
+  },
+  {
+    "answer_id": 6,
+    "user": {
+      "role": "android_dev",
+      "username": "android1",
+      "tg_id": "100004"
+    },
+    "raw_text": "ага",
+    "expected_parsed": null,
+    "expected_status": "invalid",
+    "expected_confidence": 0.05,
+    "created_at": "2025-12-06T10:30:06Z"
+  },
+  {
+    "answer_id": 7,
+    "user": {
+      "role": "android_dev",
+      "username": "android1",
+      "tg_id": "100004"
+    },
+    "raw_text": "ок",
+    "expected_parsed": null,
+    "expected_status": "invalid",
+    "expected_confidence": 0.05,
+    "created_at": "2025-12-06T10:30:07Z"
+  },
+  {
+    "answer_id": 8,
+    "user": {
+      "role": "android_dev",
+      "username": "android1",
+      "tg_id": "100004"
+    },
+    "raw_text": "👍",
+    "expected_parsed": null,
+    "expected_status": "invalid",
+    "expected_confidence": 0.05,
+    "created_at": "2025-12-06T10:30:08Z"
+  },
+  {
+    "answer_id": 9,
+    "user": {
+      "role": "android_dev",
+      "username": "android1",
+      "tg_id": "100004"
+    },
+    "raw_text": "готово",
+    "expected_parsed": null,
+    "expected_status": "invalid",
+    "expected_confidence": 0.05,
+    "created_at": "2025-12-06T10:30:09Z"
+  },
+  {
+    "answer_id": 10,
+    "user": {
+      "role": "android_dev",
+      "username": "android1",
+      "tg_id": "100004"
+    },
+    "raw_text": "done",
+    "expected_parsed": null,
+    "expected_status": "invalid",
+    "expected_confidence": 0.05,
+    "created_at": "2025-12-06T10:30:10Z"
+  },
+  {
+    "answer_id": 11,
+    "user": {
+      "role": "ios_dev",
+      "username": "ios1",
+      "tg_id": "100001"
+    },
+    "raw_text": "Вчера чинил деплой, сегодня планирую релиз, блокеров нет",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Чинил деплой",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Планирую релиз",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.7,
+    "created_at": "2025-12-06T10:30:11Z"
+  },
+  {
+    "answer_id": 12,
+    "user": {
+      "role": "ios_dev",
+      "username": "ios1",
+      "tg_id": "100001"
+    },
+    "raw_text": "Сегодня — фиксы багов и тесты",
+    "expected_parsed": {
+      "tasks_yesterday": [],
+      "tasks_today": [
+        {
+          "title": "Фиксы багов и тесты",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.6,
+    "created_at": "2025-12-06T10:30:12Z"
+  },
+  {
+    "answer_id": 13,
+    "user": {
+      "role": "ios_dev",
+      "username": "ios1",
+      "tg_id": "100001"
+    },
+    "raw_text": "вчера сделал, сегодня",
+    "expected_parsed": null,
+    "expected_status": "invalid",
+    "expected_confidence": 0.05,
+    "created_at": "2025-12-06T10:30:13Z"
+  },
+  {
+    "answer_id": 14,
+    "user": {
+      "role": "backend_dev",
+      "username": "backend1",
+      "tg_id": "100005"
+    },
+    "raw_text": "Bugfix BACK-10, сегодня пишу автотесты",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Bugfix BACK-10",
+          "task_id": "BACK-10",
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Пишу автотесты",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.7,
+    "created_at": "2025-12-06T10:30:14Z"
+  },
+  {
+    "answer_id": 15,
+    "user": {
+      "role": "qa",
+      "username": "qa1",
+      "tg_id": "100003"
+    },
+    "raw_text": "Блокеры: нет",
+    "expected_parsed": null,
+    "expected_status": "invalid",
+    "expected_confidence": 0.04,
+    "created_at": "2025-12-06T10:30:15Z"
+  },
+  {
+    "answer_id": 16,
+    "user": {
+      "role": "devops",
+      "username": "devops1",
+      "tg_id": "100002"
+    },
+    "raw_text": "Сегодня: разбираю инцидент по оплатам PAY-77, блокер: недоступен стенд",
+    "expected_parsed": {
+      "tasks_yesterday": [],
+      "tasks_today": [
+        {
+          "title": "Разбираю инцидент по оплатам PAY-77",
+          "task_id": "PAY-77",
+          "status": "in_progress"
+        }
+      ],
+      "blockers": [
+        {
+          "description": "Недоступен стенд",
+          "related_task": null,
+          "severity": "high"
+        }
+      ]
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.78,
+    "created_at": "2025-12-06T10:30:16Z"
+  },
+  {
+    "answer_id": 17,
+    "user": {
+      "role": "backend_dev",
+      "username": "backend1",
+      "tg_id": "100005"
+    },
+    "raw_text": "Yesterday - added caching layer CACHE-3; Today - investigate latency; Blockers - waiting for load tests",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "added caching layer CACHE-3",
+          "task_id": "CACHE-3",
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "investigate latency",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": [
+        {
+          "description": "waiting for load tests",
+          "related_task": null,
+          "severity": "medium"
+        }
+      ]
+    },
+    "expected_status": "valid",
+    "expected_confidence": 0.9,
+    "created_at": "2025-12-06T10:30:17Z"
+  },
+  {
+    "answer_id": 18,
+    "user": {
+      "role": "ios_dev",
+      "username": "ios1",
+      "tg_id": "100001"
+    },
+    "raw_text": "Вчера занимался миграцией БД. Сегодня — кодревью. Блокеров нет.",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Миграция БД",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Кодревью",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.74,
+    "created_at": "2025-12-06T10:30:18Z"
+  },
+  {
+    "answer_id": 19,
+    "user": {
+      "role": "backend_dev",
+      "username": "backend1",
+      "tg_id": "100005"
+    },
+    "raw_text": "Вчера: code review; Сегодня: планирую выкладку; Блокеры: нет",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "code review",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Планирую выкладку",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "valid",
+    "expected_confidence": 0.9,
+    "created_at": "2025-12-06T10:30:19Z"
+  },
+  {
+    "answer_id": 20,
+    "user": {
+      "role": "backend_dev",
+      "username": "backend1",
+      "tg_id": "100005"
+    },
+    "raw_text": "План: дописать импорт, блокер: нет доступа к репо IMPORT-5",
+    "expected_parsed": {
+      "tasks_yesterday": [],
+      "tasks_today": [
+        {
+          "title": "Дописать импорт",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": [
+        {
+          "description": "Нет доступа к репо",
+          "related_task": "IMPORT-5",
+          "severity": "high"
+        }
+      ]
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.65,
+    "created_at": "2025-12-06T10:30:20Z"
+  },
+  {
+    "answer_id": 21,
+    "user": {
+      "role": "ios_dev",
+      "username": "ios1",
+      "tg_id": "100001"
+    },
+    "raw_text": "Вчера правил onboarding flow, сегодня стартую фичу X, тестов от QA нет",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Правил onboarding flow",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Фича X",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": [
+        {
+          "description": "Тестов от QA нет",
+          "related_task": null,
+          "severity": "medium"
+        }
+      ]
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.72,
+    "created_at": "2025-12-06T10:30:21Z"
+  },
+  {
+    "answer_id": 22,
+    "user": {
+      "role": "backend_dev",
+      "username": "backend1",
+      "tg_id": "100005"
+    },
+    "raw_text": "Today: finalize payment retries PAY-11\nBlockers: waiting for QA environment",
+    "expected_parsed": {
+      "tasks_yesterday": [],
+      "tasks_today": [
+        {
+          "title": "finalize payment retries PAY-11",
+          "task_id": "PAY-11",
+          "status": "in_progress"
+        }
+      ],
+      "blockers": [
+        {
+          "description": "waiting for QA environment",
+          "related_task": null,
+          "severity": "medium"
+        }
+      ]
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.74,
+    "created_at": "2025-12-06T10:30:22Z"
+  },
+  {
+    "answer_id": 23,
+    "user": {
+      "role": "qa",
+      "username": "qa1",
+      "tg_id": "100003"
+    },
+    "raw_text": "Вчера — настройки мониторинга; Сегодня — подготовка отчета; Блокеры — отсутствуют",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Настройки мониторинга",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Подготовка отчета",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.76,
+    "created_at": "2025-12-06T10:30:23Z"
+  },
+  {
+    "answer_id": 24,
+    "user": {
+      "role": "qa",
+      "username": "qa1",
+      "tg_id": "100003"
+    },
+    "raw_text": "Собрал метрики, блокеров нет",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Собрал метрики",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [],
+      "blockers": []
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.6,
+    "created_at": "2025-12-06T10:30:24Z"
+  },
+  {
+    "answer_id": 25,
+    "user": {
+      "role": "android_dev",
+      "username": "android1",
+      "tg_id": "100004"
+    },
+    "raw_text": "Сегодня не работал, заболел",
+    "expected_parsed": null,
+    "expected_status": "invalid",
+    "expected_confidence": 0.05,
+    "created_at": "2025-12-06T10:30:25Z"
+  },
+  {
+    "answer_id": 26,
+    "user": {
+      "role": "backend_dev",
+      "username": "backend1",
+      "tg_id": "100005"
+    },
+    "raw_text": "Yesterday: - Fixed SSO redirect (AUTH-55)\nToday: - Write regression tests\nBlockers: - None",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Fixed SSO redirect",
+          "task_id": "AUTH-55",
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Write regression tests",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "valid",
+    "expected_confidence": 0.93,
+    "created_at": "2025-12-06T10:30:26Z"
+  },
+  {
+    "answer_id": 27,
+    "user": {
+      "role": "backend_dev",
+      "username": "backend1",
+      "tg_id": "100005"
+    },
+    "raw_text": "Вчера дописал API для профиля PROF-3, сегодня тесты, блокеры: деградация базы",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Дописал API для профиля PROF-3",
+          "task_id": "PROF-3",
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Тесты",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": [
+        {
+          "description": "Деградация базы",
+          "related_task": null,
+          "severity": "high"
+        }
+      ]
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.8,
+    "created_at": "2025-12-06T10:30:27Z"
+  },
+  {
+    "answer_id": 28,
+    "user": {
+      "role": "backend_dev",
+      "username": "backend1",
+      "tg_id": "100005"
+    },
+    "raw_text": "Сегодня продолжу настройку логирования LOG-9, блокеров нет",
+    "expected_parsed": {
+      "tasks_yesterday": [],
+      "tasks_today": [
+        {
+          "title": "Продолжу настройку логирования LOG-9",
+          "task_id": "LOG-9",
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.65,
+    "created_at": "2025-12-06T10:30:28Z"
+  },
+  {
+    "answer_id": 29,
+    "user": {
+      "role": "devops",
+      "username": "devops1",
+      "tg_id": "100002"
+    },
+    "raw_text": "Планирую закрыть баги BUG-1, BUG-2; Блокеры: нет",
+    "expected_parsed": {
+      "tasks_yesterday": [],
+      "tasks_today": [
+        {
+          "title": "Закрыть баг BUG-1",
+          "task_id": "BUG-1",
+          "status": "in_progress"
+        },
+        {
+          "title": "Закрыть баг BUG-2",
+          "task_id": "BUG-2",
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.68,
+    "created_at": "2025-12-06T10:30:29Z"
+  },
+  {
+    "answer_id": 30,
+    "user": {
+      "role": "backend_dev",
+      "username": "backend1",
+      "tg_id": "100005"
+    },
+    "raw_text": "Вчера: обновил зависимости; Сегодня: пишу документацию; Блокеры: задержка по дизайну (DES-7)",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Обновил зависимости",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Пишу документацию",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": [
+        {
+          "description": "Задержка по дизайну",
+          "related_task": "DES-7",
+          "severity": "medium"
+        }
+      ]
+    },
+    "expected_status": "valid",
+    "expected_confidence": 0.9,
+    "created_at": "2025-12-06T10:30:30Z"
+  },
+  {
+    "answer_id": 31,
+    "user": {
+      "role": "ios_dev",
+      "username": "ios1",
+      "tg_id": "100001"
+    },
+    "raw_text": "Вчера занимался аналитикой, сегодня — митинги, блокер: нет",
+    "expected_parsed": {
+      "tasks_yesterday": [
+        {
+          "title": "Занимался аналитикой",
+          "task_id": null,
+          "status": "completed"
+        }
+      ],
+      "tasks_today": [
+        {
+          "title": "Митинги",
+          "task_id": null,
+          "status": "in_progress"
+        }
+      ],
+      "blockers": []
+    },
+    "expected_status": "heuristic",
+    "expected_confidence": 0.6,
+    "created_at": "2025-12-06T10:30:31Z"
+  },
+  {
+    "answer_id": 32,
+    "user": {
+      "role": "qa",
+      "username": "qa1",
+      "tg_id": "100003"
+    },
+    "raw_text": "",
+    "expected_parsed": null,
+    "expected_status": "invalid",
+    "expected_confidence": 0.02,
+    "created_at": "2025-12-06T10:30:32Z"
+  }
+]

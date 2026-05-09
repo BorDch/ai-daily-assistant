@@ -1,0 +1,7 @@
+This repository contains only open-source integration code.
+
+The core AI engine, business logic, prompts, scoring models,
+and backend services are proprietary and are NOT part of this repository.
+
+Copyright © 2025 RedWhale
+All rights reserved.

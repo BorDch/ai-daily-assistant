@@ -1,0 +1,6 @@
+
+sqlalchemy>=2.0.0
+psycopg[binary]>=3.1.10
+tzdata>=2024.1
+aiohttp>=3.9.0
+pytz>=2024.1

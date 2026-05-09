@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: ai-daily-assistant-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ai_daily_assistant}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-ai_daily_assistant}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-daily-assistant-bot
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Telegram
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      # Jira
+      JIRA_BASE_URL: ${JIRA_BASE_URL:-}
+      JIRA_USER: ${JIRA_USER:-}
+      JIRA_API_TOKEN: ${JIRA_API_TOKEN:-}
+      JIRA_PROJECT_KEY: ${JIRA_PROJECT_KEY:-}
+      JIRA_ISSUE_TYPE: ${JIRA_ISSUE_TYPE:-Task}
+      # Database - use service name as host
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-ai_daily_assistant}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      # Qwen LLM
+      QWEN_API_TOKEN: ${QWEN_API_TOKEN:-}
+      QWEN_API_ENDPOINT: ${QWEN_API_ENDPOINT:-}
+      QWEN_MAX_NEW_TOKENS: ${QWEN_MAX_NEW_TOKENS:-512}
+      QWEN_TEMPERATURE: ${QWEN_TEMPERATURE:-0.0}
+      QWEN_TIMEOUT: ${QWEN_TIMEOUT:-20}
+      # Parser
+      PARSER_USE_LLM: ${PARSER_USE_LLM:-true}
+      PARSER_LLM_FIRST: ${PARSER_LLM_FIRST:-true}
+    volumes:
+      - ./reports:/app/reports
+
+volumes:
+  postgres_data:
+    driver: local
